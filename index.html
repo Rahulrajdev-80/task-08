@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Expense Manager</title>
+</head>
+<body>
+
+<h2>📊 Smart Expense Manager</h2>
+
+<!-- ADD USER -->
+<h3>👤 Add User</h3>
+<form action="/add_user" method="post">
+    <input type="text" name="name" placeholder="Enter name" required>
+    <button type="submit">Add User</button>
+</form>
+
+<hr>
+
+<!-- ADD EXPENSE -->
+<h3>💸 Add Expense</h3>
+<form action="/add_expense" method="post">
+
+    <!-- ✅ USER DROPDOWN -->
+    <label>Select User:</label><br>
+    <select name="user_id" required>
+        <option value="">-- Select User --</option>
+        {% for u in users %}
+            <option value="{{u[0]}}">{{u[1]}} (ID: {{u[0]}})</option>
+        {% endfor %}
+    </select><br><br>
+
+    <input type="number" name="amount" placeholder="Amount" required><br><br>
+
+    <input type="text" name="category" placeholder="Category (Food/Travel/etc)" required><br><br>
+
+    <input type="text" name="description" placeholder="Description" required><br><br>
+
+    <input type="date" name="date" required><br><br>
+
+    <button type="submit">Add Expense</button>
+</form>
+
+<hr>
+
+<!-- USERS LIST -->
+<h3>👥 Users</h3>
+<ul>
+{% for u in users %}
+    <li>
+        👤 {{u[1]}} 
+        ➡️ <a href="/view/{{u[0]}}">View Expenses</a>
+    </li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
